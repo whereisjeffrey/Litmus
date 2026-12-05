@@ -3,7 +3,7 @@ import type {
   FormInfo,
   FormResult,
   Finding,
-} from "@placeholder/shared";
+} from "@parsee/shared";
 import { getReliableSelector } from "./selector-utils";
 
 /**

@@ -1,5 +1,7 @@
 # Phase 4 — Product & Design Direction (status as of 2026-11-10)
 
+> **Dec 2026:** the product is now named **Parsee**, and [PLAYBOOK.md](../PLAYBOOK.md) is the source of truth for the walk, the report order, finding anatomy, voice and the free/held line. Where this doc disagrees (notably "ALL findings visible" below: the playbook tells two findings in full and holds the rest as located, counted rows), the playbook wins.
+
 **Read this first if you're catching up.** It summarizes everything decided since the last commit (April) and where the code actually stands. Docs 01–03 (July) cover the reasoning-engine architecture; this doc covers the Nov 2026 product/design reset.
 
 ## Where the code stands
@@ -19,11 +21,11 @@
    - **Honest teasing only**: the journey strip and pro ledger show real counts with locked contents. House line: *"These counts are real — we already found them. The lock is only on the details."*
    - **Exhibits**: every expanded finding embeds a pixel crop of the user's own page (capture segments × DOM digest bounding boxes — both already exist in the extension) with a dashed cobalt ring, same grammar as Show Me on the live page. Pro gets before/after: their element re-rendered with our copy.
 4. **Brand**: googly-eyed blob mascot (watches, never judges — no mouth, ever), chartreuse/pink/cobalt/navy on white, full-bleed band layout, Baloo 2 + Inter. Direction B ("full color") chosen from three mockups.
-5. **Name**: "Litmus" collides with the email-testing product. Checked candidates: **Peeve** and **Winkle** are clean; Dekko viable with caveats; Squint is dead (Sequoia-backed squint.ai exists). Decision pending — code keeps using `APP_NAME`.
+5. **Name**: **Parsee** (decided Dec 2026). "Litmus" collided with the email-testing product; Peeve, Winkle and Dekko were the other candidates considered. Code reads it from `APP_NAME`.
 
 ## Next steps (agreed)
 
 1. Keep tuning critique quality on Mobbin flows; encode what works into synthesis/adversary prompts; grow the golden set.
 2. Rebuild the React side panel to the new structure using `design/design-system/tokens.json`.
 3. Update model IDs, re-fund API credits, fix the walk dropdown bug, then run the full pipeline end-to-end on one golden-set site.
-4. Later: upgrade copy polish, background journey runs, name decision + trademark check.
+4. Later: upgrade copy polish, background journey runs, trademark check on Parsee.

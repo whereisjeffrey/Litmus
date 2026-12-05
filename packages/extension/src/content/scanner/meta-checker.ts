@@ -1,4 +1,4 @@
-import type { MetaInfo, MetaResult, Finding } from "@placeholder/shared";
+import type { MetaInfo, MetaResult, Finding } from "@parsee/shared";
 
 function getMeta(name: string): string | null {
   const el =

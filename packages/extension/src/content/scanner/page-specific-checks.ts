@@ -1,5 +1,5 @@
-import type { Finding } from "@placeholder/shared";
-import { PageType } from "@placeholder/shared";
+import type { Finding } from "@parsee/shared";
+import { PageType } from "@parsee/shared";
 import { getReliableSelector } from "./selector-utils";
 
 const SCANNER_NAME = "page-specific";

@@ -1,4 +1,4 @@
-import type { Finding } from "@placeholder/shared";
+import type { Finding } from "@parsee/shared";
 import { getReliableSelector } from "./selector-utils";
 
 const SCANNER_UX = "ux-heuristics";
@@ -35,7 +35,7 @@ export function checkUXHeuristics(): { findings: Finding[] } {
     try {
       check();
     } catch (err) {
-      console.warn("[Placeholder] UX heuristic check failed:", err);
+      console.warn("[Parsee] UX heuristic check failed:", err);
     }
   }
 

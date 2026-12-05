@@ -1,4 +1,4 @@
-import type { CrawledElement, CrawlResult } from "@placeholder/shared";
+import type { CrawledElement, CrawlResult } from "@parsee/shared";
 import { getReliableSelector } from "./selector-utils";
 
 const SCAN_TIMEOUT_MS = 5000;

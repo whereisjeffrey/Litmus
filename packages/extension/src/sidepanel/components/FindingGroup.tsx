@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import type { Finding, FindingSeverity, ExtensionMessage } from "@placeholder/shared";
+import type { Finding, FindingSeverity, ExtensionMessage } from "@parsee/shared";
 import FindingCard from "./FindingCard";
 import { humanizeFinding } from "../utils/humanize-finding";
 

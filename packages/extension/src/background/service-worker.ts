@@ -1,4 +1,4 @@
-import type { ExtensionMessage } from "@placeholder/shared";
+import type { ExtensionMessage } from "@parsee/shared";
 
 /**
  * Set the side panel to be available on all pages.
@@ -16,7 +16,7 @@ async function captureScreenshot(): Promise<string | null> {
     });
     return dataUrl;
   } catch (err) {
-    console.error("[Placeholder] Screenshot capture failed:", err);
+    console.error("[Parsee] Screenshot capture failed:", err);
     return null;
   }
 }

@@ -1,10 +1,10 @@
-import type { ContrastPair, ContrastResult, Finding } from "@placeholder/shared";
+import type { ContrastPair, ContrastResult, Finding } from "@parsee/shared";
 import {
   CONTRAST_RATIO_AA_NORMAL,
   CONTRAST_RATIO_AA_LARGE,
   LARGE_TEXT_PX,
   LARGE_TEXT_BOLD_PX,
-} from "@placeholder/shared";
+} from "@parsee/shared";
 import { getReliableSelector } from "./selector-utils";
 
 /**

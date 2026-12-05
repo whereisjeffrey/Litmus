@@ -7,8 +7,8 @@
     "declaration": true,
     "baseUrl": ".",
     "paths": {
-      "@placeholder/shared": ["../shared/src"],
-      "@placeholder/shared/*": ["../shared/src/*"]
+      "@parsee/shared": ["../shared/src"],
+      "@parsee/shared/*": ["../shared/src/*"]
     }
   },
   "include": ["src/**/*.ts", "../shared/src/**/*.ts"]

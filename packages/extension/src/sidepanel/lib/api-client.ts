@@ -1,4 +1,4 @@
-import type { ScanResult, AIAnalysis } from "@placeholder/shared";
+import type { ScanResult, AIAnalysis } from "@parsee/shared";
 
 const API_BASE = "http://localhost:3001"; // Will be configurable later
 

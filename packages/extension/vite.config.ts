@@ -4,7 +4,7 @@ import { resolve } from "path";
 import { copyFileSync, cpSync } from "fs";
 
 const sharedAlias = {
-  "@placeholder/shared": resolve(__dirname, "../shared/src"),
+  "@parsee/shared": resolve(__dirname, "../shared/src"),
 };
 
 function copyExtensionAssetsPlugin() {

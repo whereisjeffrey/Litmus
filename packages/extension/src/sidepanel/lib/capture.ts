@@ -1,4 +1,4 @@
-import type { ScrollToMessage, SetViewportMessage } from "@placeholder/shared";
+import type { ScrollToMessage, SetViewportMessage } from "@parsee/shared";
 
 /**
  * Full-page capture: scrolls the page viewport-by-viewport and captures each

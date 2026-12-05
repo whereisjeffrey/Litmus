@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import type { StoryCard } from "@placeholder/shared";
+import type { StoryCard } from "@parsee/shared";
 
 interface TopInsightsCardProps {
   storyCards: StoryCard[];

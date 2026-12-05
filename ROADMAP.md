@@ -1,12 +1,12 @@
-# Placeholder — Revised Project Roadmap
+# Parsee — Revised Project Roadmap
 
 > AI-Powered UX Auditing + QA for Companies That Can't Afford Both
 
 **Status:** Phase 1 in progress
 **Last Updated:** 2026-03-24
 
-> **Note (Nov 2026): this file is stale.** Start with [docs/04-DESIGN-DIRECTION.md](docs/04-DESIGN-DIRECTION.md) for current status and decisions; [docs/01–03](docs/) (July) supersede the Phase 2 AI-pipeline plan below and move flow testing up from Phase 7.
-**Name:** "Placeholder" (final name TBD — single `APP_NAME` constant for easy swap)
+> **Note (Dec 2026): this file is stale.** Read [PLAYBOOK.md](PLAYBOOK.md) for how Parsee walks, judges and reports, then [docs/04-DESIGN-DIRECTION.md](docs/04-DESIGN-DIRECTION.md) for current status and decisions; [docs/01–03](docs/) (July) supersede the Phase 2 AI-pipeline plan below and move flow testing up from Phase 7.
+**Name:** Parsee (decided Dec 2026; single `APP_NAME` constant)
 
 ---
 
@@ -14,7 +14,7 @@
 
 A Chrome extension that opens a side panel, scans any webpage, and delivers consultant-quality UX and accessibility analysis — not a checklist, a consultant. The killer feature is "Show Me": click any finding and the actual element highlights on the live page with a plain-English tooltip.
 
-**The customer math:** UX researcher + QA = $250K-$400K/year. Agencies = $25K-$55K/month. Placeholder: $49-$299/month. 25-70x cost reduction.
+**The customer math:** UX researcher + QA = $250K-$400K/year. Agencies = $25K-$55K/month. Parsee: $49-$299/month. 25-70x cost reduction.
 
 **The market gap:** No tool today combines automated QA testing (does it work?) with UX evaluation (is it good?) in a single product. QA tools like Mabl, Testim, and QA Wolf verify functional correctness. UX tools like Hotjar and FullStory observe real users passively. Nobody has an AI agent that actively tests a site and evaluates UX quality simultaneously — at a price point accessible to small/mid teams.
 
@@ -23,7 +23,7 @@ A Chrome extension that opens a side panel, scans any webpage, and delivers cons
 ## Key Decisions Made
 
 ### 1. Name
-Using "Placeholder" everywhere until a final name is chosen. All code references a single `APP_NAME` constant in `packages/shared/constants.ts`. One change, cascades everywhere.
+**Parsee** (decided Dec 2026). All code references a single `APP_NAME` constant in `packages/shared/constants.ts`. One change, cascades everywhere.
 
 ### 2. AI on Free Tier — Two-Model Approach
 - **Free tier:** GPT-4.1-nano ($0.0004/call) or Gemini 2.0 Flash ($0.0007/call) on every scan. Quantitative findings: pass/fail, measurements, standards references. All findings shown, nothing hidden.

@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import type { ScanResult, FindingSeverity } from "@placeholder/shared";
+import type { ScanResult, FindingSeverity } from "@parsee/shared";
 import FindingCard from "./FindingCard";
 
 interface ResultsPanelProps {

@@ -1,4 +1,4 @@
-# Litmus Agent Team
+# Parsee Agent Team
 
 6 specialized agents, 10 skills, one project.
 

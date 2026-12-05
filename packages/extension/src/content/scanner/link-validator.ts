@@ -1,4 +1,4 @@
-import type { LinkInfo, LinkResult, Finding } from "@placeholder/shared";
+import type { LinkInfo, LinkResult, Finding } from "@parsee/shared";
 import { getReliableSelector } from "./selector-utils";
 
 /**

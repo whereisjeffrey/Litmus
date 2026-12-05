@@ -1,5 +1,5 @@
 import React from "react";
-import type { StoryCard, ScanResult } from "@placeholder/shared";
+import type { StoryCard, ScanResult } from "@parsee/shared";
 
 interface StoryCardViewProps {
   storyCards: StoryCard[];

@@ -11,8 +11,8 @@ import type {
   MetaResult,
   TouchTargetResult,
   ConsoleResult,
-} from "@placeholder/shared";
-import { PageType, SCORE_WEIGHTS } from "@placeholder/shared";
+} from "@parsee/shared";
+import { PageType, SCORE_WEIGHTS } from "@parsee/shared";
 
 import { crawlDOM } from "./dom-crawler";
 import { validateLinks } from "./link-validator";
@@ -57,7 +57,7 @@ function safeRun<T>(
   try {
     return fn();
   } catch (err) {
-    console.warn(`[Placeholder] Scanner "${name}" failed:`, err);
+    console.warn(`[Parsee] Scanner "${name}" failed:`, err);
     return fallback;
   }
 }

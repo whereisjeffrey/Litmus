@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Placeholder",
+  "name": "Parsee",
   "description": "AI-Powered UX Auditing — consultant-quality analysis in one click.",
   "version": "0.1.0",
   "permissions": ["activeTab", "sidePanel", "tabs"],
@@ -25,6 +25,6 @@
     "128": "icons/icon-128.png"
   },
   "action": {
-    "default_title": "Open Placeholder"
+    "default_title": "Open Parsee"
   }
 }

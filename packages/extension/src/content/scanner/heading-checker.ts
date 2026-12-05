@@ -1,4 +1,4 @@
-import type { HeadingInfo, HeadingResult, Finding } from "@placeholder/shared";
+import type { HeadingInfo, HeadingResult, Finding } from "@parsee/shared";
 import { getReliableSelector } from "./selector-utils";
 
 /**
