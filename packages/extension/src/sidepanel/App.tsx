@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useMemo } from "react";
-import type { ScanState, ScanResult, ExtensionMessage, ViewportMode, Finding } from "@placeholder/shared";
-import { APP_NAME, SCORE_WEIGHTS } from "@placeholder/shared";
+import type { ScanState, ScanResult, ExtensionMessage, ViewportMode, Finding } from "@parsee/shared";
+import { APP_NAME, SCORE_WEIGHTS } from "@parsee/shared";
 import ScanButton from "./components/ScanButton";
 import ScanProgress from "./components/ScanProgress";
 import ScoreGauge from "./components/ScoreGauge";

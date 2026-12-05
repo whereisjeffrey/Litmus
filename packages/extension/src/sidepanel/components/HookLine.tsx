@@ -1,5 +1,5 @@
 import React from "react";
-import type { QuickWin } from "@placeholder/shared";
+import type { QuickWin } from "@parsee/shared";
 
 interface HookLineProps {
   hookLine: string;

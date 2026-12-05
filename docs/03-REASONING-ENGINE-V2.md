@@ -122,10 +122,10 @@ Structured outputs (`output_config.format` with a JSON schema) replace the "ONLY
 
 | Role | Model | Config | Rationale |
 |------|-------|--------|-----------|
-| Free quick-read | `claude-haiku-4-5` (or Sonnet 5 at low effort) | adaptive thinking, structured outputs | Cheap, honest diagnosis-only tier |
-| Walker personas | `claude-sonnet-5` | adaptive thinking, tool runner, `effort: high` | Near-Opus agentic quality at $3/$15 (intro $2/$10 through Aug 2026); walking is action-heavy, not insight-heavy |
-| Expert synthesis | `claude-opus-4-8` | adaptive thinking, `effort: xhigh` | The report IS the product; this is where intelligence is bought |
-| Adversary | `claude-opus-4-8` (or Sonnet 5) | adaptive thinking, `effort: high` | Must be smart enough to beat the synthesizer |
+| Free quick-read | `claude-haiku-5-5` (or Sonnet 5.5 at low effort) | adaptive thinking, structured outputs | Cheap, honest diagnosis-only tier |
+| Walker personas | `claude-sonnet-5-5` | adaptive thinking, tool runner, `effort: high` | Near-Opus agentic quality at $2/$10; walking is action-heavy, not insight-heavy |
+| Expert synthesis | `claude-opus-5-5` | adaptive thinking, `effort: xhigh` | The report IS the product; this is where intelligence is bought |
+| Adversary | `claude-opus-5-5` (or Sonnet 5.5) | adaptive thinking, `effort: high` | Must be smart enough to beat the synthesizer |
 
 Mandatory immediate fixes regardless of anything else: replace retiring `claude-sonnet-4-20250514`; adopt `thinking: {type: "adaptive"}`; adopt `output_config.format`; add `cache_control` to the KB/system block; stream responses (Opus turns at high effort can run minutes).
 

@@ -57,13 +57,26 @@ function main() {
   console.log(userText);
 
   // Mock synthesis result so the adversary prompt can be previewed too
+  const mockFix = { what: "(mock)", who: "you", effort: "20–40 min", dependency: "none", needsDev: false };
   const mockSynthesis: SynthesisResult = {
-    summary: "(mock)",
+    read: "(mock)",
     strengths: [],
+    couldNotVerify: [],
+    journeyTeaser: null,
     findings: [
       {
         headline: "MOCK: Shoppers can't tell if search covers the whole catalog",
-        narrative: "(mock finding to preview the adversary prompt shape)",
+        lead: "counted-fact",
+        steelman: "(mock steelman)",
+        fact: "(mock finding to preview the adversary prompt shape)",
+        location: { page: "Homepage", walkRunId: walk.runId, step: 1 },
+        stage: "arrival",
+        businessCost: "(mock)",
+        exhibit: null,
+        research: null,
+        fixes: { today: mockFix, proper: { ...mockFix, needsDev: true } },
+        beforeAfter: null,
+        heldLine: "(mock)",
         category: "Conversion Friction",
         impact: "high",
         convergence: "single",
@@ -75,8 +88,6 @@ function main() {
             quote: walk.steps[0]?.thought ?? "(no steps)",
           },
         ],
-        recommendation: "(mock)",
-        research: null,
       },
     ],
   };

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import type { ScanResult, Finding, FindingSeverity, CategoryScore } from "@placeholder/shared";
+import type { ScanResult, Finding, FindingSeverity, CategoryScore } from "@parsee/shared";
 import FindingCard from "./FindingCard";
 import FindingGroup from "./FindingGroup";
 

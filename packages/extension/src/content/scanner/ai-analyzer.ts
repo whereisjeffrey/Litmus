@@ -1,5 +1,5 @@
-import type { ScanResult, AIAnalysis, QuickWin, Finding, StoryCard } from "@placeholder/shared";
-import { PageType } from "@placeholder/shared";
+import type { ScanResult, AIAnalysis, QuickWin, Finding, StoryCard } from "@parsee/shared";
+import { PageType } from "@parsee/shared";
 
 // ─── Hook Line Generation ──────────────────────────────────────────
 

@@ -3,12 +3,12 @@
  * Injects CSS to constrain the page to a mobile width (390px, iPhone 15)
  * so users can scan the mobile version without opening DevTools.
  *
- * All injected styles use !important and are namespaced with __litmus_vp
+ * All injected styles use !important and are namespaced with __parsee_vp
  * to avoid conflicts with host page styles.
  */
 
-const STYLE_ID = "__litmus_vp_style";
-const BANNER_ID = "__litmus_vp_banner";
+const STYLE_ID = "__parsee_vp_style";
+const BANNER_ID = "__parsee_vp_banner";
 const MOBILE_WIDTH = 390;
 
 let originalViewportContent: string | null = null;
@@ -30,14 +30,14 @@ export function setMobileViewport(): void {
   const style = document.createElement("style");
   style.id = STYLE_ID;
   style.textContent = `
-    html.__litmus_vp_active {
+    html.__parsee_vp_active {
       max-width: ${MOBILE_WIDTH}px !important;
       margin: 0 auto !important;
       overflow-x: hidden !important;
       position: relative !important;
       box-shadow: 1px 0 0 0 #94a3b8, -1px 0 0 0 #94a3b8 !important;
     }
-    html.__litmus_vp_active body {
+    html.__parsee_vp_active body {
       max-width: ${MOBILE_WIDTH}px !important;
       overflow-x: hidden !important;
     }
@@ -63,7 +63,7 @@ export function setMobileViewport(): void {
   document.head.appendChild(style);
 
   // Add class to html element to activate styles
-  document.documentElement.classList.add("__litmus_vp_active");
+  document.documentElement.classList.add("__parsee_vp_active");
 
   // Add banner indicator
   const banner = document.createElement("div");
@@ -82,7 +82,7 @@ export function setDesktopViewport(): void {
   if (banner) banner.remove();
 
   // Remove class from html element
-  document.documentElement.classList.remove("__litmus_vp_active");
+  document.documentElement.classList.remove("__parsee_vp_active");
 
   // Restore original viewport meta tag
   if (viewportMetaModified) {

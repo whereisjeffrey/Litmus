@@ -8,11 +8,11 @@ const anthropic = new Anthropic({
 
 /**
  * Consultant-report model. Override with AI_MODEL in .env:
- *   claude-opus-4-8   — quality bar (default; ~$0.15-0.40/report)
- *   claude-sonnet-5   — cheap iteration (~3-5x cheaper, intro pricing)
- *   claude-haiku-4-5  — plumbing tests only
+ *   claude-opus-5-5   — quality bar (default)
+ *   claude-sonnet-5-5 — cheap iteration (about half Opus's price)
+ *   claude-haiku-5-5  — plumbing tests only
  */
-const AI_MODEL = process.env.AI_MODEL || "claude-opus-4-8";
+const AI_MODEL = process.env.AI_MODEL || "claude-opus-5-5";
 
 export const aiRoutes = new Hono();
 

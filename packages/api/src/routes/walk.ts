@@ -46,7 +46,7 @@ interface WalkReportRequestBody {
   task?: string;
   pageType?: string;
   industry?: string;
-  /** Persona ids from GET /personas; default Sam + Maria */
+  /** Persona ids from GET /personas; default Sam. Each persona walks twice. */
   personaIds?: string[];
   parallelWalks?: boolean;
 }
@@ -74,7 +74,7 @@ walkRoutes.post("/report", async (c) => {
   const effectivePersonas =
     personas.length > 0
       ? personas
-      : [PERSONAS["busy-professional"], PERSONAS["novice-low-tech"]];
+      : [PERSONAS["busy-professional"]];
 
   const jobId = `job-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   const job: WalkJob = {

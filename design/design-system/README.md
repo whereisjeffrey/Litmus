@@ -1,8 +1,8 @@
-# litmus
+# parsee
 
 The watchful, friendly eye on your UX.
 
-Litmus is an AI UX critic that lives in a Chrome side panel. It watches a product the way a curious friend would — always looking, never judging — and tells founders what a $25K/month consultancy would tell them. The brand has to carry two things at once: **playful enough that criticism doesn't sting, rigorous enough that it's worth paying for.** Every visual decision below serves that pair.
+Parsee is an AI UX critic that lives in a Chrome side panel. It watches a product the way a curious friend would — always looking, never judging — and tells founders what a $25K/month consultancy would tell them. The brand has to carry two things at once: **playful enough that criticism doesn't sting, rigorous enough that it's worth paying for.** Every visual decision below serves that pair.
 
 ## Voice
 
@@ -12,7 +12,7 @@ Litmus is an AI UX critic that lives in a Chrome side panel. It watches a produc
 
 ## The mascot
 
-A pink blob with googly eyes (`assets/Mascot/litmus-mascot.svg`). It *looks at things* — that's its whole job and its whole charm.
+A pink blob with googly eyes (`assets/Mascot/parsee-mascot.svg`). It *looks at things* — that's its whole job and its whole charm.
 
 - Body: `pink-mascot`. Eyes: white with `ink` pupils, **deliberately uneven** (different sizes, offset pupils) — symmetry would make it a logo; unevenness keeps it a creature.
 - The pupils point toward whatever the mascot is "reading" — page content, a finding, the user's cursor in future animated versions.
@@ -67,7 +67,7 @@ Rules: a band's children are white cards or white chips — never tint-on-tint. 
 9. **Secondary button** — white pill, `line` border, lock icon when the content is paid (*Why it survived*).
 10. **Pro block** — `ink` ground, chartreuse *pro* pill, white Baloo headline, chartreuse-arrow bullets, chartreuse CTA. The only dark surface in the drawer.
 11. **Technical checks row** — the old quantitative scanner, demoted: one collapsed row at `radius-card`, `line` border, bottom of the stack.
-12. **Mascot peek** — see The mascot. Decoration with a job: it marks where litmus is currently "looking."
+12. **Mascot peek** — see The mascot. Decoration with a job: it marks where parsee is currently "looking."
 
 ## Accessibility pairs (all ≥ 4.5:1)
 
@@ -76,5 +76,5 @@ Rules: a band's children are white cards or white chips — never tint-on-tint. 
 ## Status & roadmap
 
 - Light theme only (the drawer ships light; dark mode is a later theme on the same tokens).
-- Components exist as specs above and live mockups in the *Litmus Drawer Concepts* canvas; a coded bundle comes when the React drawer is rebuilt.
-- "litmus" is the working name — the codebase still calls it `APP_NAME` (Placeholder). If the name changes, only the wordmark and this README change; the system holds.
+- Components exist as specs above and live mockups in the *Parsee Drawer Concepts* canvas; a coded bundle comes when the React drawer is rebuilt.
+- The name is **Parsee** (Dec 2026, replacing the working name "Litmus"). The codebase reads it from `APP_NAME` in `packages/shared/src/constants.ts`; the wordmark is always lowercase.

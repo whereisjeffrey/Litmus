@@ -1,4 +1,4 @@
-import type { ConsoleError, ConsoleResult, Finding } from "@placeholder/shared";
+import type { ConsoleError, ConsoleResult, Finding } from "@parsee/shared";
 
 /**
  * Captured errors are stored in this module-level array.
@@ -14,9 +14,9 @@ const MAX_CAPTURED_ERRORS = 200;
 const EXTENSION_PATTERNS = [
   "chrome-extension://",
   "moz-extension://",
-  "@placeholder/",
+  "@parsee/",
   "placeholder-extension",
-  "litmus-extension",
+  "parsee-extension",
 ];
 
 /**

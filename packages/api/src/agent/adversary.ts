@@ -1,6 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { CandidateFinding, SynthesisResult } from "./synthesis";
-import { formatWalkTranscript } from "./synthesis";
+import { findingText, formatWalkTranscript } from "./synthesis";
 import type { WalkResult } from "./transcript";
 
 /**
@@ -20,7 +20,7 @@ import type { WalkResult } from "./transcript";
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-const ADVERSARY_MODEL = process.env.ADVERSARY_MODEL || "claude-opus-4-8";
+const ADVERSARY_MODEL = process.env.ADVERSARY_MODEL || "claude-opus-5-5";
 
 export type Verdict = "CONFIRMED" | "KILLED" | "NEEDS_EVIDENCE";
 
@@ -88,9 +88,10 @@ export function buildAdversaryUserPrompt(
       const evidence = f.evidence
         .map((e) => `      - ${e.personaLabel}, step ${e.step}: "${e.quote}"`)
         .join("\n");
+      const body = findingText(f).split("\n").slice(1).join("\n    ");
       return `[${i}] (${f.impact}, ${f.convergence}) ${f.headline}
-    Narrative: ${f.narrative}
-    Recommendation: ${f.recommendation}
+    Location: ${f.location.page}, walk ${f.location.walkRunId} step ${f.location.step}
+    ${body}
     Cited evidence:
 ${evidence || "      (none)"}`;
     })

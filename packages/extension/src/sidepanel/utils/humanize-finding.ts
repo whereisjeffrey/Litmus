@@ -1,4 +1,4 @@
-import type { Finding } from "@placeholder/shared";
+import type { Finding } from "@parsee/shared";
 
 export interface HumanizedFinding {
   humanDescription: string;

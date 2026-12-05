@@ -1,7 +1,7 @@
 /**
  * Central app configuration. Change APP_NAME here and it cascades everywhere.
  */
-export const APP_NAME = "Placeholder";
+export const APP_NAME = "Parsee";
 export const APP_DESCRIPTION =
   "AI-Powered UX Auditing — consultant-quality analysis in one click.";
 export const APP_VERSION = "0.1.0";

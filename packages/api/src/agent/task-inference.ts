@@ -6,7 +6,7 @@ import Anthropic from "@anthropic-ai/sdk";
  * industry; this turns that into "the thing a real visitor came to do."
  */
 
-const TASK_MODEL = process.env.TASK_MODEL || "claude-sonnet-5";
+const TASK_MODEL = process.env.TASK_MODEL || "claude-sonnet-5-5";
 
 const TASK_SCHEMA = {
   type: "object",

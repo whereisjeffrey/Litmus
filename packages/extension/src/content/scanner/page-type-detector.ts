@@ -1,4 +1,4 @@
-import { PageType } from "@placeholder/shared";
+import { PageType } from "@parsee/shared";
 
 /**
  * Detects the type of page the user is currently viewing using a

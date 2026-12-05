@@ -5,8 +5,8 @@
     "outDir": "./dist",
     "baseUrl": ".",
     "paths": {
-      "@placeholder/shared": ["../shared/src"],
-      "@placeholder/shared/*": ["../shared/src/*"]
+      "@parsee/shared": ["../shared/src"],
+      "@parsee/shared/*": ["../shared/src/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "../shared/src/**/*.ts"]

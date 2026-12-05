@@ -1,7 +1,7 @@
 {
   "v": 3,
   "createdOnFiles": { "v": 1, "at": "2026-11-10T19:30:00Z" },
-  "title": "Litmus Drawer Concepts",
+  "title": "Parsee Drawer Concepts",
   "launch": { "view": "canvas" },
   "boards": {
     "Main.dc.html": { "x": 0, "y": 0, "w": 380, "h": 1480, "title": "A — Mostly white" },
@@ -11,7 +11,7 @@
   },
   "order": ["Main.dc.html", "Loud.dc.html", "Dense.dc.html", "Context.dc.html"],
   "notes": {
-    "t1": { "x": 0, "y": -300, "text": "Litmus drawer — two directions", "kind": "title1", "maxW": 1300 }
+    "t1": { "x": 0, "y": -300, "text": "Parsee drawer — two directions", "kind": "title1", "maxW": 1300 }
   },
   "designSystems": []
 }

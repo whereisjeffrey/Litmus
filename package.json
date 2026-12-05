@@ -1,14 +1,14 @@
 {
-  "name": "placeholder-monorepo",
+  "name": "parsee-monorepo",
   "private": true,
   "version": "0.1.0",
   "description": "AI-Powered UX Auditing Chrome Extension",
   "scripts": {
     "dev": "turbo run dev",
-    "dev:extension": "turbo run dev --filter=@placeholder/extension",
-    "dev:api": "turbo run dev --filter=@placeholder/api",
+    "dev:extension": "turbo run dev --filter=@parsee/extension",
+    "dev:api": "turbo run dev --filter=@parsee/api",
     "build": "turbo run build",
-    "build:extension": "turbo run build --filter=@placeholder/extension",
+    "build:extension": "turbo run build --filter=@parsee/extension",
     "typecheck": "turbo run typecheck",
     "clean": "turbo run clean"
   },

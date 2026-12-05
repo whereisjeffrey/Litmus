@@ -2,8 +2,8 @@ import type {
   TouchTargetInfo,
   TouchTargetResult,
   Finding,
-} from "@placeholder/shared";
-import { MIN_TOUCH_TARGET_PX } from "@placeholder/shared";
+} from "@parsee/shared";
+import { MIN_TOUCH_TARGET_PX } from "@parsee/shared";
 import { getReliableSelector } from "./selector-utils";
 
 /** Minimum spacing between touch targets in px — 4px is fine in most contexts */

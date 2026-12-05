@@ -4,13 +4,14 @@ import {
   walkFilmstripUrl,
   type WalkJob,
   type WalkFinding,
+  type WalkFix,
 } from "../lib/api-client";
 
 /**
  * Usability walk — the drawer surface for the persona-walk pipeline.
- * Design rule: evidence on display, machinery in background. Personas appear
- * as testers with names and quotes; synthesis/adversary stay behind the
- * curtain except as trust cues ("findings are verified before you see them").
+ * Renders the assembled report in PLAYBOOK.md §3 order: the Read, two findings
+ * in full, held rows, what's working, journey strip, and one button. Walker
+ * quotes stay in the audit trail, never in the copy (voice law V3).
  */
 
 interface WalkSectionProps {
@@ -20,22 +21,6 @@ interface WalkSectionProps {
 }
 
 const POLL_MS = 5000;
-
-const IMPACT_STYLE: Record<WalkFinding["impact"], string> = {
-  critical: "bg-danger-50 text-danger-600 border-danger-100",
-  high: "bg-danger-50 text-danger-500 border-danger-100",
-  medium: "bg-amber-50 text-amber-600 border-amber-100",
-  low: "bg-surface-100 text-surface-500 border-surface-200",
-};
-
-function convergenceLabel(convergence: string): string | null {
-  if (convergence === "all-personas" || convergence === "multiple") {
-    return "Every tester hit this";
-  }
-  if (convergence === "single") return "One tester hit this";
-  if (convergence === "expert-only") return "Consultant's observation";
-  return null;
-}
 
 function stageCopy(job: WalkJob): { title: string; sub: string } {
   const names = job.personaNames.join(" and ");
@@ -187,145 +172,90 @@ export default function WalkSection({ url, pageType, industry }: WalkSectionProp
     );
   }
 
-  // ── Done: the report ──
-  const report = job?.report;
+  // ── Done: the report (PLAYBOOK §3 order) ──
+  const report = job?.report?.report;
   if (!job || !report) return null;
-
-  const confirmed = report.adversary.confirmed;
-  const withheldCount =
-    report.adversary.killed.length + report.adversary.needsEvidence.length;
-  const reviewedCount = confirmed.length + withheldCount;
 
   return (
     <div className="space-y-3">
-      {/* Section header */}
-      <div className="flex items-center gap-2">
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" className="text-accent-600">
-          <circle cx="6.5" cy="5" r="2.2" stroke="currentColor" strokeWidth="1.4" />
-          <path d="M2.5 15c0-2.2 1.8-4 4-4s4 1.8 4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          <path d="M11.5 7.5l1.7 1.7 3.3-3.7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <h2 className="text-base font-bold text-surface-900">
-          We Tried Using Your Site
-        </h2>
+      {/* The Read — always first */}
+      <div className="rounded-xl border border-surface-200 bg-surface-50 p-3.5">
+        <p className="text-xs text-surface-700 leading-relaxed">{report.read}</p>
+        {!report.walkedClean && (
+          <div className="flex items-center gap-1.5 mt-2.5">
+            <span className="text-2xs font-semibold px-2 py-0.5 rounded-full bg-white border border-surface-200 text-surface-600">
+              {report.chips.total} moment{report.chips.total !== 1 ? "s" : ""}
+            </span>
+            <span className="text-2xs font-semibold px-2 py-0.5 rounded-full bg-white border border-surface-200 text-surface-600">
+              {report.chips.full} opened below
+            </span>
+          </div>
+        )}
       </div>
 
-      {/* What we tested */}
-      {job.task && (
-        <p className="text-2xs text-surface-500 leading-relaxed">
-          <span className="font-semibold text-surface-600">The task:</span>{" "}
-          {job.task}
-        </p>
-      )}
+      {/* Two findings told in full */}
+      {report.full.map((f, index) => (
+        <FullFindingCard key={index} finding={f} />
+      ))}
 
-      {/* Consultant's summary */}
-      {report.synthesis.summary && (
-        <div className="rounded-xl border border-surface-200 bg-surface-50 p-3.5">
-          <p className="text-xs text-surface-600 leading-relaxed italic">
-            {report.synthesis.summary}
-          </p>
-        </div>
-      )}
-
-      {/* Confirmed findings */}
-      {confirmed.length === 0 ? (
-        <div className="rounded-xl border border-surface-200 bg-white p-4">
-          <p className="text-sm font-semibold text-surface-900">
-            Nothing got in their way
-          </p>
-          <p className="text-xs text-surface-500 mt-1 leading-relaxed">
-            Our testers completed the task without hitting verified friction. That
-            is a real result — most sites fail this.
-          </p>
-        </div>
-      ) : (
-        confirmed.map((finding, index) => {
-          const cLabel = convergenceLabel(finding.convergence);
-          return (
-            <div key={index} className="rounded-xl border border-surface-200 bg-white p-4">
-              <div className="flex items-start gap-3">
-                <span className="flex-shrink-0 w-6 h-6 rounded-full bg-accent-50 text-accent-600 flex items-center justify-center text-xs font-bold">
-                  {index + 1}
-                </span>
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span
-                      className={`text-2xs font-semibold px-2 py-0.5 rounded-full border ${IMPACT_STYLE[finding.impact]}`}
-                    >
-                      {finding.impact}
-                    </span>
-                    {cLabel && (
-                      <span className="text-2xs text-surface-400">{cLabel}</span>
-                    )}
-                  </div>
-                  <p className="text-sm font-semibold text-surface-900 leading-snug mt-1.5">
-                    {finding.headline}
-                  </p>
-                  <p className="text-xs text-surface-500 leading-relaxed mt-1.5">
-                    {finding.narrative}
-                  </p>
-
-                  {/* Tester quotes — the evidence on display */}
-                  {finding.evidence.slice(0, 2).map((ev, i) => (
-                    <div key={i} className="mt-2 border-l-2 border-accent-200 pl-2.5">
-                      <p className="text-2xs text-surface-500 italic leading-relaxed">
-                        &ldquo;{ev.quote}&rdquo;
-                      </p>
-                      <p className="text-2xs text-surface-400 mt-0.5">
-                        — {ev.personaLabel}, step {ev.step}
-                      </p>
-                    </div>
-                  ))}
-
-                  {/* Recommendation */}
-                  {finding.recommendation && (
-                    <p className="text-xs text-surface-600 leading-relaxed mt-2.5">
-                      <span className="font-semibold">Fix:</span>{" "}
-                      {finding.recommendation}
-                    </p>
-                  )}
-
-                  {/* Research citation */}
-                  {finding.research && (
-                    <p className="text-2xs text-surface-400 mt-1.5">
-                      {finding.research}
-                    </p>
-                  )}
-                </div>
-              </div>
+      {/* The rest, held: one located sentence + lock */}
+      {report.held.length > 0 && (
+        <div className="rounded-xl border border-surface-200 bg-white p-3.5 space-y-2">
+          {report.held.map((h, i) => (
+            <div key={i} className="flex items-start gap-2">
+              <span className="flex-shrink-0 text-2xs mt-0.5" aria-label="Held">🔒</span>
+              <span className="text-2xs text-surface-600 leading-relaxed">{h.line}</span>
             </div>
-          );
-        })
+          ))}
+        </div>
       )}
 
-      {/* What held up well */}
-      {report.synthesis.strengths.length > 0 && (
+      {/* What's already working */}
+      {report.working.length > 0 && (
         <div className="rounded-xl border border-surface-200 bg-white p-3.5">
           <p className="text-2xs font-semibold text-surface-600 uppercase tracking-wide">
-            What held up well
+            What&apos;s already working
           </p>
-          <div className="mt-1.5 space-y-1">
-            {report.synthesis.strengths.slice(0, 3).map((s, i) => (
+          <div className="mt-1.5 space-y-1.5">
+            {report.working.map((s, i) => (
               <div key={i} className="flex items-start gap-2">
                 <span className="flex-shrink-0 w-1 h-1 rounded-full bg-accent-400 mt-1.5" />
-                <span className="text-2xs text-surface-500">{s}</span>
+                <span className="text-2xs text-surface-600">
+                  {s.observation} <span className="text-surface-400">· {s.location}</span>
+                </span>
               </div>
             ))}
           </div>
         </div>
       )}
 
-      {/* Trust cue + session replays */}
-      <div className="text-center pt-1 pb-2">
-        {reviewedCount > 0 && (
-          <p className="text-2xs text-surface-400">
-            {reviewedCount} observation{reviewedCount !== 1 ? "s" : ""} reviewed ·{" "}
-            {withheldCount} didn&apos;t survive verification and{" "}
-            {withheldCount === 1 ? "was" : "were"} withheld
-          </p>
-        )}
-        <div className="flex items-center justify-center gap-3 mt-1.5">
-          {report.walkRunIds.map((runId, i) => (
+      {/* Journey strip: real counts per stage, contents locked */}
+      {!report.walkedClean && (
+        <div className="rounded-xl border border-surface-200 bg-white p-3.5">
+          <div className="flex items-stretch gap-1">
+            {report.journey.stages.map((s) => (
+              <div
+                key={s.stage}
+                className={`flex-1 rounded-md px-1 py-1.5 text-center ${s.count > 0 ? "bg-surface-100" : "bg-surface-50"}`}
+              >
+                <p className="text-xs font-bold text-surface-800">{s.count}</p>
+                <p className="text-2xs text-surface-500 leading-tight">{s.stage}</p>
+              </div>
+            ))}
+          </div>
+          {report.journey.teaser && (
+            <p className="text-2xs text-surface-500 mt-2">{report.journey.teaser}</p>
+          )}
+        </div>
+      )}
+
+      {/* The only button in the free report */}
+      <div className="text-center pt-1 pb-2 space-y-1.5">
+        <button className="text-xs font-semibold px-4 py-2 rounded-full bg-surface-900 text-white">
+          Keep this report
+        </button>
+        <div className="flex items-center justify-center gap-3">
+          {job.report!.walkRunIds.map((runId, i) => (
             <a
               key={runId}
               href={walkFilmstripUrl(runId)}
@@ -333,11 +263,95 @@ export default function WalkSection({ url, pageType, industry }: WalkSectionProp
               rel="noreferrer"
               className="text-2xs font-medium text-accent-600 hover:text-accent-700"
             >
-              Watch {job.personaNames[i] ?? `session ${i + 1}`}&apos;s session ↗
+              Watch walk {i + 1} ↗
             </a>
           ))}
         </div>
       </div>
+    </div>
+  );
+}
+
+function costChip(fix: WalkFix): string {
+  return [fix.who, fix.effort, fix.dependency].filter(Boolean).join(" · ");
+}
+
+/** A full finding: steelman → exhibit → research → fix pair (+ before/after) → cost chips. */
+function FullFindingCard({ finding: f }: { finding: WalkFinding }) {
+  const ex = f.resolvedExhibit;
+  return (
+    <div className="rounded-xl border border-surface-200 bg-white p-4 space-y-2.5">
+      <p className="text-sm font-semibold text-surface-900 leading-snug">{f.headline}</p>
+      <p className="text-xs text-surface-600 leading-relaxed">{f.steelman}</p>
+      <p className="text-xs text-surface-700 leading-relaxed">{f.fact}</p>
+
+      {/* Exhibit: their pixels; the image itself arrives with the drawer rebuild */}
+      <div className="rounded-lg border border-dashed border-accent-300 bg-accent-50/40 p-2.5">
+        {ex.kind === "contradiction" ? (
+          <div className="grid grid-cols-2 gap-2">
+            {ex.statements.map((st, i) => (
+              <div key={i}>
+                <p className="text-2xs text-surface-700">&ldquo;{st.text}&rdquo;</p>
+                <p className="text-2xs text-surface-400 mt-0.5">{st.location}</p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-2xs text-surface-700">
+            {ex.caption}
+            {ex.kind === "counting" && ex.instanceCount ? (
+              <span className="ml-1.5 font-semibold text-accent-600">+{ex.instanceCount - 1}</span>
+            ) : null}
+          </p>
+        )}
+        <p className="text-2xs text-surface-400 mt-1">
+          {f.location.page} · captured {new Date(ex.capturedAt).toLocaleString()}
+        </p>
+      </div>
+
+      <p className="text-xs text-surface-600 leading-relaxed">{f.businessCost}</p>
+
+      {f.research && (
+        <p className="text-2xs text-surface-500">
+          {f.research.line}{" "}
+          {f.research.url ? (
+            <a href={f.research.url} target="_blank" rel="noreferrer" className="text-accent-600">
+              {f.research.source} ↗
+            </a>
+          ) : (
+            <span>({f.research.source})</span>
+          )}
+        </p>
+      )}
+
+      <div className="space-y-1.5">
+        {(
+          [
+            ["A", f.fixes.today],
+            ["B", f.fixes.proper],
+          ] as const
+        ).map(([label, fix]) => (
+          <div key={label} className="rounded-lg bg-surface-50 p-2.5">
+            <p className="text-xs text-surface-700 leading-relaxed">
+              <span className="font-semibold">{label} ·</span> {fix.what}
+            </p>
+            <p className="text-2xs text-surface-500 mt-1">{costChip(fix)}</p>
+          </div>
+        ))}
+      </div>
+
+      {f.beforeAfter && (
+        <div className="grid grid-cols-2 gap-2">
+          <div>
+            <p className="text-2xs text-surface-400">Now</p>
+            <p className="text-2xs text-surface-600">{f.beforeAfter.before}</p>
+          </div>
+          <div>
+            <p className="text-2xs text-surface-400">With A</p>
+            <p className="text-2xs text-surface-800 font-medium">{f.beforeAfter.after}</p>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

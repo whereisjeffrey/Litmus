@@ -17,7 +17,7 @@ import { WALK_TOOL_DEFINITIONS, dispatchWalkTool } from "./tools";
 
 // Walker default: Sonnet-tier — walking is action-heavy, not insight-heavy
 // (docs/03 §3). Override with WALK_MODEL.
-const WALK_MODEL = process.env.WALK_MODEL || "claude-sonnet-5";
+const WALK_MODEL = process.env.WALK_MODEL || "claude-sonnet-5-5";
 
 export interface WalkOptions {
   startUrl: string;

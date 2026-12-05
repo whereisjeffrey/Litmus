@@ -3,16 +3,16 @@
   "assetGroups": {
     "Mascot": {
       "files": {
-        "litmus-mascot.svg": {
+        "parsee-mascot.svg": {
           "blob": "71a76add9cdd6ad7337ac55b9f7d961b",
-          "name": "litmus-mascot.svg",
+          "name": "parsee-mascot.svg",
           "size": 459,
           "type": "image/svg+xml"
         }
       },
       "name": "Mascot",
       "order": [
-        "litmus-mascot.svg"
+        "parsee-mascot.svg"
       ],
       "tile": "l"
     }
@@ -37,7 +37,7 @@
   },
   "layout": "files",
   "libraries": [],
-  "namespace": "Litmus",
+  "namespace": "Parsee",
   "sections": {},
-  "title": "Litmus Design System"
+  "title": "Parsee Design System"
 }

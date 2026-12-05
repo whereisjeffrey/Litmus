@@ -51,7 +51,7 @@ importers:
 
   packages/extension:
     dependencies:
-      '@placeholder/shared':
+      '@parsee/shared':
         specifier: workspace:*
         version: link:../shared
       react:

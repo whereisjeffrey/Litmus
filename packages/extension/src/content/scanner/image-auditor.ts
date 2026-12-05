@@ -1,4 +1,4 @@
-import type { ImageInfo, ImageResult, Finding } from "@placeholder/shared";
+import type { ImageInfo, ImageResult, Finding } from "@parsee/shared";
 import { getReliableSelector } from "./selector-utils";
 
 /**

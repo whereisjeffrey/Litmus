@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import type { Finding, FindingSeverity } from "@placeholder/shared";
+import type { Finding, FindingSeverity } from "@parsee/shared";
 import FindingGroup from "./FindingGroup";
 
 interface CategoryDetailViewProps {

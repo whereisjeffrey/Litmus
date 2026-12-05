@@ -7,7 +7,7 @@
  * with the host page's styles. All DOM nodes use a unique prefix.
  */
 
-const PREFIX = "__litmus_hl";
+const PREFIX = "__parsee_hl";
 const STYLE_ID = `${PREFIX}_style`;
 const OVERLAY_ID = `${PREFIX}_overlay`;
 const TOOLTIP_ID = `${PREFIX}_tooltip`;
