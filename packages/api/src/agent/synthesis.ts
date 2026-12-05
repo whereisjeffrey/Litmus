@@ -22,7 +22,7 @@ import type { WalkResult } from "./transcript";
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
 // Synthesis is where intelligence is bought — Opus tier by default (docs/03 §3)
-const SYNTHESIS_MODEL = process.env.SYNTHESIS_MODEL || "claude-opus-4-8";
+const SYNTHESIS_MODEL = process.env.SYNTHESIS_MODEL || "claude-opus-5-5";
 
 export interface SynthesisInput {
   url: string;

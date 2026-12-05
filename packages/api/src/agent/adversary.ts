@@ -20,7 +20,7 @@ import type { WalkResult } from "./transcript";
 
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
 
-const ADVERSARY_MODEL = process.env.ADVERSARY_MODEL || "claude-opus-4-8";
+const ADVERSARY_MODEL = process.env.ADVERSARY_MODEL || "claude-opus-5-5";
 
 export type Verdict = "CONFIRMED" | "KILLED" | "NEEDS_EVIDENCE";
 

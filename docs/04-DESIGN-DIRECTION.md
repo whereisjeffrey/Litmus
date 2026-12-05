@@ -8,7 +8,7 @@
 
 - **Sprints 1–3 of docs/03 are built but uncommitted-until-now and untested end-to-end**: the rewritten `routes/ai.ts` (adaptive thinking, structured outputs, cached KB prompts, full-page capture), the knowledge-base loader, and the whole `packages/api/src/agent/` pipeline (persona walks via Playwright → synthesis → adversary), plus a 5-case golden set in `packages/api/evals/`.
 - The pipeline has **never completed a full run**: API credits ran out in July mid-test. One LLM walk ran 26 steps on peddle.com and exposed a dropdown-targeting bug in our browser tools (see `.data` transcripts locally).
-- Model defaults (`claude-opus-4-8`, `claude-sonnet-5`) predate the current model family and need updating before the next run.
+- Model defaults moved to the current family on 2026-12-05: `claude-opus-5-5` (synthesis, adversary, reports), `claude-sonnet-5-5` (walker, task inference, eval judge).
 
 ## The product reset (Nov 10)
 

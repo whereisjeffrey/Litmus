@@ -21,7 +21,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { WalkReport } from "../agent/pipeline";
 import { findingText } from "../agent/synthesis";
 
-const JUDGE_MODEL = process.env.JUDGE_MODEL || "claude-sonnet-5";
+const JUDGE_MODEL = process.env.JUDGE_MODEL || "claude-sonnet-5-5";
 
 interface GoldenCase {
   id: string;

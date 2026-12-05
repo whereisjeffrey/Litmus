@@ -39,9 +39,9 @@
         {
           "type": "regex",
           "failWhen": "match",
-          "pattern": "synthesized from (our|my|the) walk|^\\s*[\"“]",
-          "flags": "im",
-          "explain": "Synthesized-quote device or quote-led narrative in customer-facing copy"
+          "pattern": "synthesized from (our|my|the) walk|^\\s*[\"“][^\"”\\n]*\\b(I|I['’](m|d|ve|ll)|my|me|My|Me)\\b[^\"”\\n]*[\"”]",
+          "flags": "m",
+          "explain": "Synthesized-quote device, or a paragraph that opens on a first-person quote (a simulated buyer voice). Quoting the site's own words is fine."
         },
         {
           "type": "judge",
