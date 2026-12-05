@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Machine form of VOICE-LAWS.md. regex laws run free/offline; judge laws need --judge. appliesTo: 'finding' = headline+narrative+recommendation per finding; 'summary' = report summary; 'all' = both.",
+  "note": "Machine form of VOICE-LAWS.md. regex laws run free/offline; judge laws need --judge. appliesTo: 'finding' = every customer-facing sentence of each full finding; 'summary' = The Read; 'all' = both plus held rows.",
   "laws": [
     {
       "id": "V1-opportunity-framing",
@@ -152,6 +152,20 @@
         {
           "type": "judge",
           "question": "Are the listed strengths specific and evidenced ('96% true-to-size shown at the size picker') rather than generic ('clean design', 'good navigation')?"
+        }
+      ]
+    },
+    {
+      "id": "V11-consultant-words",
+      "severity": "fail",
+      "appliesTo": "all",
+      "checks": [
+        {
+          "type": "regex",
+          "failWhen": "match",
+          "pattern": "\\bviolations?\\b|\\berrors?\\b|\\bissues?\\b|\\bbad\\b|\\bpoor (UX|user experience|design)\\b|\\busers hate\\b|\\bissues detected\\b",
+          "flags": "i",
+          "explain": "Auditor word in customer-facing copy: say 'what's costing you', 'moments', 'habits'"
         }
       ]
     }

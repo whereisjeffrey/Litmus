@@ -4,14 +4,33 @@ The golden set is how we tune the pipeline on evidence instead of vibes
 (docs/03 §5). Every prompt or model change gets scored against it before
 shipping.
 
-Two layers, two runners:
+Three layers, three runners:
 - **Content** (`golden-set.json` + `run-evals.ts`) — did it find the right
   things and avoid the traps?
 - **Voice** (`VOICE-LAWS.md` + `voice-laws.json` + `check-voice.ts`) — does it
   speak like the consultant we sell? Founder feedback becomes numbered, graded
   laws with origin dates; the deterministic subset runs free/offline in CI.
   First register benchmark: `fixtures/chubbies-2026-11-16.md` (the first live
-  run). A report ships only when both layers pass.
+  run).
+- **Shape** (`grade-report.ts`) — does the assembled report follow
+  [PLAYBOOK.md](../../../PLAYBOOK.md) §6? The Read, two full findings with
+  different leads, located held rows, consistent counts, exhibits, citations,
+  fix pairs with cost chips. Deterministic and free. `--sheet <file.csv>`
+  appends one row per finding with the human truth columns (reproducible,
+  accurate, material, not intentional, would ship A) left blank for the
+  10-site test plan.
+
+A report ships only when all three pass.
+
+`test-report.ts` checks the report-assembly rules (walk twice, two full,
+held rows, counts, spot-it) with no API calls and rewrites
+`fixtures/chubbies-report.json`, a known-good report to run the graders on:
+
+```
+npx tsx src/scripts/test-report.ts
+npx tsx src/scripts/grade-report.ts evals/fixtures/chubbies-report.json
+npx tsx src/scripts/check-voice.ts evals/fixtures/chubbies-report.json
+```
 
 ## Structure
 

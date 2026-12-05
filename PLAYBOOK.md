@@ -76,7 +76,7 @@ Composition rule: **2 → 3/4/5 → 6 (if verified) → 7 → 8 (+9) → 10**. A
 
 ## 6. Testing effectiveness
 
-Grade every run against these. Each check is pass/fail. Track the pass rate per check across runs; the weakest checks tell you where the pipeline needs work.
+Grade every run against these. Each check is pass/fail. The structural checks run automatically with `packages/api/src/scripts/grade-report.ts` (see `packages/api/evals/README.md`); the judgment checks are voice laws under `check-voice.ts --judge`; the truth checks go in the sheet it writes. Track the pass rate per check across runs; the weakest checks tell you where the pipeline needs work.
 
 ### Report checks
 - [ ] Opens with The Read, and its first clause names a specific strength

@@ -3,15 +3,17 @@ import * as path from "path";
 import { runLlmWalk } from "./walk-runner";
 import { runSynthesis, type SynthesisResult } from "./synthesis";
 import { runAdversary, type AdversaryResult } from "./adversary";
+import { assembleReport, type ParseeReport } from "./report";
 import { PERSONAS, type Persona } from "./personas";
 import type { WalkResult } from "./transcript";
 
 /**
- * The full Pro pipeline: walks → synthesis → adversary → report.
+ * The full pipeline: walks → synthesis → adversary → report (PLAYBOOK.md).
  *
- *   Stage B  N persona walks (Sonnet-tier, tool loop)     walk-runner.ts
- *   Stage C  expert synthesis over transcripts (Opus)     synthesis.ts
- *   Stage D  adversarial review, kill-the-finding (Opus)  adversary.ts
+ *   Stage B  persona walks, each walked twice (tool loop)  walk-runner.ts
+ *   Stage C  expert synthesis over transcripts (Opus)      synthesis.ts
+ *   Stage D  adversarial review, kill-the-finding (Opus)   adversary.ts
+ *   Stage E  report assembly, deterministic                report.ts
  *
  * Only CONFIRMED findings are user-facing. KILLED findings are persisted —
  * they are eval-set gold. NEEDS_EVIDENCE findings are persisted and flagged
@@ -23,8 +25,10 @@ export interface PipelineOptions {
   task: string;
   pageType: string;
   industry: string;
-  /** Personas to walk; default: Sam (busy) + Maria (low tech) */
+  /** Personas to walk; default: Sam (busy professional) */
   personas?: Persona[];
+  /** Walks per persona. Default 2: the playbook claims only what a second walk reproduces. */
+  walksPerPersona?: number;
   scanSummary?: string;
   /** Run persona walks concurrently. Default false — sequential is politer to the target site. */
   parallelWalks?: boolean;
@@ -41,10 +45,14 @@ export interface WalkReport {
   walkRunIds: string[];
   synthesis: SynthesisResult;
   adversary: AdversaryResult;
+  /** What the owner sees, assembled from the confirmed findings */
+  report: ParseeReport;
 }
 
 export async function runWalkReport(opts: PipelineOptions): Promise<WalkReport> {
-  const personas = opts.personas ?? [PERSONAS["busy-professional"], PERSONAS["novice-low-tech"]];
+  const basePersonas = opts.personas ?? [PERSONAS["busy-professional"]];
+  const walksPerPersona = Math.max(1, opts.walksPerPersona ?? 2);
+  const personas = basePersonas.flatMap((p) => Array.from({ length: walksPerPersona }, () => p));
 
   // Stage B — persona walks (sequential by default; each walk is its own
   // browser, so parallel is safe for us — the consideration is target-site load)
@@ -83,6 +91,9 @@ export async function runWalkReport(opts: PipelineOptions): Promise<WalkReport> 
     industry: opts.industry,
   });
 
+  // Stage E — report assembly
+  const assembled = assembleReport(synthesis, adversary, walks, opts.industry);
+
   const report: WalkReport = {
     url: opts.url,
     pageType: opts.pageType,
@@ -92,6 +103,7 @@ export async function runWalkReport(opts: PipelineOptions): Promise<WalkReport> 
     walkRunIds: walks.map((w) => w.runId),
     synthesis,
     adversary,
+    report: assembled,
   };
 
   // Persist next to the walk artifacts
@@ -101,7 +113,8 @@ export async function runWalkReport(opts: PipelineOptions): Promise<WalkReport> 
   fs.writeFileSync(reportFile, JSON.stringify(report, null, 2));
   console.log(
     `[pipeline] Done: ${adversary.confirmed.length} confirmed, ${adversary.killed.length} killed, ` +
-    `${adversary.needsEvidence.length} needs-evidence → ${reportFile}`
+    `${adversary.needsEvidence.length} needs-evidence; report: ${assembled.chips.full} full + ` +
+    `${assembled.chips.held} held → ${reportFile}`
   );
 
   return report;

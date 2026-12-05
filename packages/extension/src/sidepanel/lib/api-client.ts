@@ -4,36 +4,50 @@ const API_BASE = "http://localhost:3001"; // Will be configurable later
 
 // ─── Walk (usability test) types — mirror packages/api walk pipeline ───
 
-export interface WalkEvidence {
-  walkRunId: string;
-  step: number;
-  personaLabel: string;
-  quote: string;
+export interface WalkFix {
+  what: string;
+  who: string;
+  effort: string;
+  dependency: string;
+  needsDev: boolean;
 }
 
+/** A finding told in full (mirrors FullFinding in packages/api/src/agent/report.ts). */
 export interface WalkFinding {
   headline: string;
-  narrative: string;
-  category: string;
-  impact: "critical" | "high" | "medium" | "low";
-  convergence: string;
-  evidence: WalkEvidence[];
-  recommendation: string;
-  research: string | null;
-  verdict: "CONFIRMED" | "KILLED" | "NEEDS_EVIDENCE";
+  lead: "trade-off" | "counted-fact" | "contradiction";
   steelman: string;
-  verdictReasoning: string;
+  fact: string;
+  location: { page: string; walkRunId: string; step: number };
+  stage: string;
+  businessCost: string;
+  research: { line: string; source: string; url: string | null } | null;
+  fixes: { today: WalkFix; proper: WalkFix };
+  beforeAfter: { before: string; after: string } | null;
+  resolvedExhibit: {
+    kind: "ringed" | "counting" | "contradiction";
+    caption: string;
+    instanceCount: number | null;
+    statements: Array<{ text: string; location: string }>;
+    walkRunId: string;
+    step: number;
+    capturedAt: number;
+  };
 }
 
+/** What the owner sees (mirrors ParseeReport in packages/api/src/agent/report.ts). */
 export interface WalkJobReport {
   url: string;
   task: string;
   walkRunIds: string[];
-  synthesis: { summary: string; strengths: string[] };
-  adversary: {
-    confirmed: WalkFinding[];
-    killed: WalkFinding[];
-    needsEvidence: WalkFinding[];
+  report: {
+    read: string;
+    walkedClean: boolean;
+    chips: { full: number; held: number; total: number };
+    full: WalkFinding[];
+    held: Array<{ line: string; page: string; stage: string }>;
+    working: Array<{ observation: string; location: string }>;
+    journey: { stages: Array<{ stage: string; count: number }>; teaser: string | null };
   };
 }
 

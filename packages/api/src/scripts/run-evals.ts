@@ -19,6 +19,7 @@ import * as fs from "fs";
 import * as path from "path";
 import Anthropic from "@anthropic-ai/sdk";
 import type { WalkReport } from "../agent/pipeline";
+import { findingText } from "../agent/synthesis";
 
 const JUDGE_MODEL = process.env.JUDGE_MODEL || "claude-sonnet-5";
 
@@ -90,7 +91,7 @@ function findingsSummary(report: WalkReport): string {
     : report.synthesis.findings.map((f) => ({ ...f, verdict: "UNREVIEWED" as const }));
   if (confirmed.length === 0) return "(the report contains zero findings)";
   return confirmed
-    .map((f, i) => `[${i}] (${f.impact}) ${f.headline}\n    ${f.narrative}\n    Recommendation: ${f.recommendation}`)
+    .map((f, i) => `[${i}] (${f.impact}) ${findingText(f).replace(/\n/g, "\n    ")}`)
     .join("\n\n");
 }
 

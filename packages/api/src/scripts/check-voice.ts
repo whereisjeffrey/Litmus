@@ -19,6 +19,7 @@ import * as fs from "fs";
 import * as path from "path";
 import Anthropic from "@anthropic-ai/sdk";
 import type { WalkReport } from "../agent/pipeline";
+import { findingText } from "../agent/synthesis";
 
 const JUDGE_MODEL = process.env.JUDGE_MODEL || "claude-sonnet-5-5";
 
@@ -56,31 +57,47 @@ function loadLaws(): VoiceLaw[] {
   return (JSON.parse(fs.readFileSync(file, "utf-8")) as { laws: VoiceLaw[] }).laws;
 }
 
-/** Customer-facing text units from a report: summary + each confirmed finding. */
-function unitsFromReport(report: WalkReport): { units: Unit[]; summary: Unit; strengths: string[] } {
-  const findings =
-    report.adversary?.confirmed?.length > 0 ? report.adversary.confirmed : report.synthesis.findings;
+/**
+ * Customer-facing text units from a report: The Read, each full finding, each
+ * held row. Reads the assembled report when present, else the raw synthesis.
+ */
+function unitsFromReport(report: WalkReport): {
+  units: Unit[];
+  held: Unit[];
+  summary: Unit;
+  strengths: string[];
+} {
+  const findings = report.report?.full ?? report.synthesis.findings;
   const units: Unit[] = findings.map((f, i) => ({
     label: `finding[${i}] "${f.headline.slice(0, 50)}"`,
-    text: [f.headline, f.narrative, f.recommendation].join("\n"),
-    research: f.research,
+    text: findingText(f),
+    research: f.research ? `${f.research.source}` : null,
   }));
-  const summary: Unit = { label: "summary", text: report.synthesis.summary, research: undefined };
-  return { units, summary, strengths: report.synthesis.strengths ?? [] };
+  const held: Unit[] = (report.report?.held ?? []).map((h, i) => ({
+    label: `held[${i}] "${h.line.slice(0, 50)}"`,
+    text: h.line,
+    research: undefined,
+  }));
+  const summary: Unit = { label: "read", text: report.report?.read ?? report.synthesis.read, research: undefined };
+  const strengths = (report.report?.working ?? report.synthesis.strengths ?? []).map(
+    (s) => `${s.observation} (${s.location})`
+  );
+  return { units, held, summary, strengths };
 }
 
 function runDeterministic(
   laws: VoiceLaw[],
   findingUnits: Unit[],
   summary: Unit,
-  strengths: string[] | null
+  strengths: string[] | null,
+  heldUnits: Unit[] = []
 ): Violation[] {
   const violations: Violation[] = [];
   for (const law of laws) {
     const targets: Unit[] =
       law.appliesTo === "finding" ? findingUnits
       : law.appliesTo === "summary" ? [summary]
-      : law.appliesTo === "all" ? [...findingUnits, summary]
+      : law.appliesTo === "all" ? [...findingUnits, ...heldUnits, summary]
       : []; // "report" handled per-check below
 
     for (const check of law.checks) {
@@ -208,6 +225,7 @@ async function main() {
   let findingUnits: Unit[];
   let summary: Unit;
   let strengths: string[] | null;
+  let heldUnits: Unit[] = [];
 
   const textIdx = args.indexOf("--text");
   if (textIdx !== -1) {
@@ -226,10 +244,10 @@ async function main() {
       return;
     }
     const report: WalkReport = JSON.parse(fs.readFileSync(reportFile, "utf-8"));
-    ({ units: findingUnits, summary, strengths } = unitsFromReport(report));
+    ({ units: findingUnits, held: heldUnits, summary, strengths } = unitsFromReport(report));
   }
 
-  let violations = runDeterministic(laws, findingUnits, summary, strengths);
+  let violations = runDeterministic(laws, findingUnits, summary, strengths, heldUnits);
   if (args.includes("--judge")) {
     violations = violations.concat(await runJudge(laws, findingUnits, summary));
   } else {
@@ -240,7 +258,7 @@ async function main() {
   const warns = violations.filter((v) => v.severity === "warn");
 
   console.log(`──── VOICE CHECK ────`);
-  console.log(`Units checked: ${findingUnits.length} finding(s) + summary`);
+  console.log(`Units checked: ${findingUnits.length} full finding(s) + ${heldUnits.length} held row(s) + the Read`);
   console.log(`FAIL: ${fails.length}   warn: ${warns.length}\n`);
   for (const v of [...fails, ...warns]) {
     console.log(`  [${v.severity.toUpperCase()}] ${v.lawId} @ ${v.unit}`);

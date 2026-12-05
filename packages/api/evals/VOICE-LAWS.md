@@ -27,6 +27,7 @@ Severity: **fail** blocks shipping; **warn** is reviewed, not blocking.
 | V8 | **Competitor contrast: verified and contrasting.** A competitor row ships only when observed this run (link/screenshot) AND when it actually contrasts. A competitor doing the same thing kills the row — cite research instead. | 2026-11-16 — competitor-crawl directive + honesty rule. | judge · fail (when present) |
 | V9 | **No scanner residue.** No scores (N/100), no dev-speak units (alt text, H1, schema, CLS) in customer-facing copy. | 2026-11-10 — "put a tag in your text… doesn't resonate with owners and CEOs." | regex · fail |
 | V10 | **Strengths present and specific.** Accurate, specific praise ("96% true-to-size at the size picker"), not generic ("nice design"). Praise is what makes the critique credible. | 2026-07 synthesis rule, reinforced on the 2026-11-16 live run. | regex (warn) + judge |
+| V11 | **Consultant words, not auditor words.** "What's costing you," "moments," "habits." Never "violation," "error," "issue," "bad," "poor UX," "users hate." | 2026-12-05 — PLAYBOOK.md §5 and §6 (banned-language hits should be zero). | regex · fail |
 
 ## How a new piece of feedback gets in
 
